@@ -13,7 +13,21 @@
   outputs = { self, nixpkgs, home-manager, flake-utils, ... }:
     flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
-
+      claude-code-el = pkgs.emacsPackages.trivialBuild {
+        pname = "claude-code";
+        version = "unstable";
+        src = pkgs.fetchFromGitHub {
+          owner = "stevemolitor";
+          repo = "claude-code.el";
+          rev = "main";
+          hash = "sha256-5QJrWIu4EgnHcOqMwlrs2JBBx7aI9OaSJswesr6Apfk=";
+        };
+        packageRequires = with pkgs.emacsPackages; [
+          transient
+          inheritenv
+          vterm
+        ];
+      };
       hoon-mode = pkgs.stdenvNoCC.mkDerivation {
         pname = "hoon-mode";
         version = "latest";
@@ -33,6 +47,7 @@
 
       # Standalone nixmacs builder (duplicate logic from module.nix)
       emacsWithPackages = pkgs.emacs.pkgs.withPackages (epkgs: with epkgs; [
+        inheritenv
         vterm
         eat
         use-package
@@ -75,6 +90,7 @@
         doom-modeline
         vim-tab-bar
         dired-subtree
+        claude-code-el
       ]);
 
       nixmacs = pkgs.writeShellScriptBin "nixmacs" ''

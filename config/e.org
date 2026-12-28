@@ -860,6 +860,12 @@ The org insert helper is what we use to show the available options defined previ
     (with-eval-after-load 'org
       (define-key org-mode-map (kbd "C-S-i") #'my/org-insert-hydra/body))
 #+END_SRC
+** Claude-Code.el
+#+BEGIN_SRC emacs-lisp
+(require 'claude-code)
+(setq claude-code-terminal-backend 'vterm)
+(claude-code-mode 1)
+#+END_SRC
 * The End
 ** Thank you!
 A little thank you from me (nixpup) for using my Emacs configuration, and/or other configurations and files I provide online. It really means a lot to me, happy hacking! :3

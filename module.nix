@@ -127,8 +127,23 @@ let
   #     pkgs.emacsPackages.xelb
   #   ];
   # };
-
+  claude-code-el = pkgs.emacsPackages.trivialBuild {
+    pname = "claude-code";
+    version = "unstable";
+    src = pkgs.fetchFromGitHub {
+      owner = "stevemolitor";
+      repo = "claude-code.el";
+      rev = "main";
+      hash = "sha256-5QJrWIu4EgnHcOqMwlrs2JBBx7aI9OaSJswesr6Apfk=";
+    };
+    packageRequires = with pkgs.emacsPackages; [
+      transient
+      inheritenv
+      vterm
+    ];
+  };
   includedPackages = epkgs: with epkgs; [
+    inheritenv
     vterm
     eat
     use-package
@@ -172,7 +187,9 @@ let
     vim-tab-bar
     erc-image
     dired-subtree
-  ] ++ (cfg.extraPackages epkgs);
+    claude-code-el
+  ]
+  ++ (cfg.extraPackages epkgs);
 
   configuredEmacsX11 = pkgs.emacs.pkgs.withPackages includedPackages;
   configuredEmacsWayland = pkgs.emacs-pgtk.pkgs.withPackages includedPackages;
