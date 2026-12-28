@@ -129,6 +129,7 @@ let
   # };
 
   includedPackages = epkgs: with epkgs; [
+    eat
     use-package
     color-theme-sanityinc-tomorrow
     company
