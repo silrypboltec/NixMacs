@@ -33,6 +33,7 @@
 
       # Standalone nixmacs builder (duplicate logic from module.nix)
       emacsWithPackages = pkgs.emacs.pkgs.withPackages (epkgs: with epkgs; [
+        eat
         use-package
         color-theme-sanityinc-tomorrow
         company
